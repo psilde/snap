@@ -13,7 +13,7 @@
 
 <br/>
 
-Screenshot tools either dump a flat, full-monitor capture that leaks whatever else is on screen, or force you into an editor to redact it after the fact. Snap runs as a background hotkey listener — `Ctrl+Shift+S` freezes the desktop into a selectable overlay, lets you drag one or more blur boxes over anything sensitive, and copies or saves the composited result in the same motion.
+Screenshot tools either dump a flat, full-monitor capture that leaks whatever else is on screen, or force you into an editor to redact it after the fact. Snap runs as a background hotkey listener — `Win+Shift+S` freezes the desktop into a selectable overlay, lets you drag one or more blur boxes over anything sensitive, and copies or saves the composited result in the same motion.
 
 <br/>
 
@@ -21,7 +21,7 @@ Screenshot tools either dump a flat, full-monitor capture that leaks whatever el
 
 ```mermaid
 flowchart LR
-    A[Ctrl+Shift+S] --> B[Freeze desktop into overlay]
+    A[Win+Shift+S] --> B[Freeze desktop into overlay]
     B --> C[Drag region to select]
     C --> D[Drag blur boxes over sensitive areas]
     D --> E{Copy or Save}
@@ -33,7 +33,7 @@ flowchart LR
 
 <img src=".github/assets/section-features.svg" alt="Core Features" width="100%"/>
 
-- **Global hotkey capture** — `Ctrl+Shift+S` freezes the full virtual desktop from anywhere, no matter which app has focus
+- **Global hotkey capture** — `Win+Shift+S` freezes the full virtual desktop from anywhere, no matter which app has focus
 - **Freeform region select** — drag a rectangle across any monitor and redraw it as many times as needed before locking it in
 - **Selective blur** — drop one or more blur boxes over anything to redact, each with an independently adjustable radius
 - **Copy or save** — send the composited image straight to the clipboard, or write it to disk as a timestamped PNG
@@ -72,3 +72,15 @@ To publish a self-contained single-file `.exe`:
 ```bash
 dotnet publish src/Snap -c Release -r win-x64
 ```
+
+To cut a GitHub release (needs the [GitHub CLI](https://cli.github.com/) signed in):
+
+```powershell
+./release.ps1              # patch bump: v0.1.0 -> v0.1.1
+./release.ps1 minor        # v0.2.0
+./release.ps1 major        # v1.0.0
+./release.ps1 minor -DryRun  # build and preview the notes without publishing
+```
+
+It runs the tests, builds `Snap.exe` stamped with the new version, shows the release notes generated
+from commits since the last tag, and after you confirm, tags, pushes and uploads the release.

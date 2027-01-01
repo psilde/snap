@@ -32,7 +32,7 @@ public partial class App : Application
         {
             _trayIcon.ShowBalloonTip(
                 "Snap",
-                "Ctrl+Shift+S is already in use by another app. Use the tray icon's \"New Capture\" instead.",
+                "Win+Shift+S is already in use by another app. Use the tray icon's \"New Capture\" instead.",
                 BalloonIcon.Warning);
         }
     }

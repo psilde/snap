@@ -8,7 +8,7 @@ public class HotkeyService : IDisposable
 {
     private const int WM_HOTKEY = 0x0312;
     private const int HOTKEY_ID = 0x1000;
-    private const uint MOD_CONTROL = 0x0002;
+    private const uint MOD_WIN = 0x0008;
     private const uint MOD_SHIFT = 0x0004;
     private const uint VK_S = 0x53;
 
@@ -39,7 +39,7 @@ public class HotkeyService : IDisposable
 
     public bool Register()
     {
-        _registered = RegisterHotKey(_source.Handle, HOTKEY_ID, MOD_CONTROL | MOD_SHIFT, VK_S);
+        _registered = RegisterHotKey(_source.Handle, HOTKEY_ID, MOD_WIN | MOD_SHIFT, VK_S);
         return _registered;
     }
 
